@@ -16,7 +16,7 @@
   const SPEED_MAX = 120;            // px/s
   const MIN_AXIS = 0.15;            // reject near-axis-aligned directions
   const MAX_DPR = 2;
-  const BG = '#20232a';
+  const BG = '#000';
 
   // Real art: four image paths (regular A, B, C, special). Use null for a slot
   // with no art yet; it keeps its placeholder face drawn in code. Any file that

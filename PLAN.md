@@ -249,7 +249,7 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
 - **Count:** 201 entities, 200 regular plus 1 special.
 - **Scope of version 1:** the bouncing simulation only. There is no clicking,
   timer or win state yet.
-- **Title screen:** a basic opaque overlay with only the game name. The
+- **Title screen:** a basic opaque black (`#000`) overlay with only the game name, "FIND LUIGI", in a big bold font. The page and canvas background are also `#000`. The
   whole overlay is the click target. The simulation runs hidden behind it. It exists mainly to satisfy browser
   autoplay rules, so the music can start without a toggle on screen.
 - **Art:** the special face is `assets/special.png` (256×256 RGBA, a cut-out

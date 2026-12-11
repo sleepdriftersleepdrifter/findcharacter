@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Find the Character</title>
+  <title>FIND LUIGI</title>
   <style>
     html, body {
       margin: 0;
       height: 100%;
       overflow: hidden;
-      background: #20232a;
+      background: #000;
     }
     canvas {
       display: block;
@@ -30,7 +30,7 @@
       text-align: center;
       color: #fff;
       font-family: system-ui, sans-serif;
-      background: #20232a;
+      background: #000;
       cursor: pointer;
     }
     #title:focus {
@@ -41,16 +41,18 @@
     }
     #title h1 {
       margin: 0;
-      font-size: clamp(32px, 8vw, 72px);
-      line-height: 1.1;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      font-family: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(56px, 16vw, 160px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
     }
   </style>
 </head>
 <body>
   <canvas id="game"></canvas>
-  <div id="title" role="button" tabindex="0" aria-label="Find the Character: start">
-    <h1>Find the Character</h1>
+  <div id="title" role="button" tabindex="0" aria-label="FIND LUIGI: start">
+    <h1>FIND LUIGI</h1>
   </div>
   <audio id="music" loop preload="none">
     <source src="assets/music.m4a" type="audio/mp4">
