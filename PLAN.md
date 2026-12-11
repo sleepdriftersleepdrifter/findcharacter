@@ -63,9 +63,22 @@ assets/
 PLAN.md
 ```
 
-Icons should be square PNG/WebP with transparency, about 128×128 source size.
-If the art isn't ready yet, use placeholder faces (simple colored circles with
-eyes, drawn into offscreen canvases) so development isn't blocked.
+There is no art yet, so **version 1 draws placeholder faces in code** and
+needs no image files. Each face is a colored circle with eyes and a mouth,
+drawn once into an offscreen canvas at size `S × dpr`:
+
+| Sprite | Placeholder look |
+|---|---|
+| Regular A | yellow, smile |
+| Regular B | blue, flat mouth |
+| Regular C | green, open "o" mouth |
+| Special | similar palette to the regulars (for example orange with a smile), so it doesn't stand out too much |
+
+The `assets/` folder above is where real art goes later. When it exists, the
+loader tries those files first and falls back to the placeholders for any
+that fail to load. Real icons should be square PNG/WebP with transparency,
+about 128×128 source size. Swapping art in then needs no other code
+changes.
 
 ## 4. Entities
 
@@ -178,23 +191,21 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
 - Use `100dvh` / `innerHeight` so mobile browser chrome doesn't hide the
   bottom edge.
 
-## 10. Interaction (finding the special character)
+## 10. Background music (optional, later)
 
-The spec only covers the simulation. A minimal play loop to make it a game:
-
-- **Click/tap** (`pointerdown` on the canvas): convert to canvas coordinates
-  and test against the special entity's box (optionally a circle of radius
-  `S/2` for a fairer hit).
-  - Because the special one is behind the others, a click that lands on it
-    counts **even if a regular face is drawn on top**. Otherwise it could be
-    impossible to click.
-  - **Hit:** freeze the simulation, highlight the special one (draw it again on
-    top with a ring), show "Found it in 12.4 s" and a "Play again" button
-    that respawns everything.
-  - **Miss:** optional small penalty or a brief "nope" flash. Don't punish
-    hard.
-- A timer in a corner (a DOM overlay is fine; it changes once per second at
-  most).
+- **Format:** AAC in an `.m4a` file at about 128 kbps stereo. It plays in every
+  current browser, including iOS Safari, and is smaller than an MP3 of the same
+  quality. Optionally list an Opus `.webm` (about 96 kbps, smaller still)
+  first, with the `.m4a` as the fallback `<source>`.
+- **Playback:** a plain `<audio loop preload="none">` element. It streams and
+  decodes a little at a time, which costs much less memory than decoding the
+  whole track into a Web Audio buffer (a 3-minute track decoded is about
+  70 MB). Use Web Audio only for a short (under 30 s) loop that has to be
+  perfectly seamless. Lossy files often have a tiny gap at the loop point.
+- **Autoplay:** browsers block sound until the user interacts with the page.
+  Show a small mute/unmute button and start music on the first click or tap.
+  Remember the choice in `localStorage`.
+- Pause the music when the tab is hidden, together with the simulation.
 
 ## 11. Performance budget and verification
 
@@ -210,22 +221,31 @@ The spec only covers the simulation. A minimal play loop to make it a game:
 
 1. `index.html` with a full-viewport canvas, no scrollbars
    (`margin:0; overflow:hidden`), and touch-action disabled on the canvas.
-2. Asset loader: `Promise.all` on the 4 images, then pre-scale them to
-   offscreen canvases. Fall back to procedural placeholder faces if an image
-   fails to load.
+2. Placeholder face generator: 4 offscreen canvases at size `S × dpr`. Add an
+   optional image loader that uses `assets/` files when present.
 3. Entity arrays, spawn function, and the mixed 67/67/66 distribution.
 4. Fixed-timestep loop, update with wall reflection, render with the special
    drawn first.
 5. Resize and devicePixelRatio handling. Pause when the tab is hidden.
-6. Click/tap hit test, win state, timer and restart.
-7. Profile under CPU throttling and tune `S`, speed range and the render cap.
+6. Profile under CPU throttling and tune `S`, speed range and the render cap.
+7. Later: background music (section 10).
 
-## 13. Open questions
+## 13. Decisions
 
-- **Count:** is it "200 regular + 1 special = 201" (assumed here) or "200
-  total including the special"?
-- **Win condition:** is click-to-find (section 10) the intended game, or should
-  the page only be a screensaver-style simulation for now?
-- **Difficulty knobs:** should the number of faces or the speed increase over
-  rounds?
-- **Art:** are the four icon files already available, and in what size/format?
+- **Count:** 201 entities, 200 regular plus 1 special.
+- **Scope of version 1:** the bouncing simulation only. There is no clicking,
+  timer or win state yet.
+- **Art:** none yet. Placeholder faces are drawn in code (section 3).
+
+## 14. Future: finding the special character
+
+Not part of version 1. Notes for when it is added:
+
+- **Click/tap** (`pointerdown`): test the pointer against the special entity's
+  box, or a circle of radius `S/2`. A click on it counts **even when a regular
+  face is drawn on top**, because it is always at the back.
+- **Hit:** freeze, draw the special one again on top with a ring, show the time
+  taken and a "Play again" button that respawns everything.
+- **Miss:** a brief "nope" flash at most.
+- **Timer:** a DOM overlay in a corner, updated at most once per second.
+- **Difficulty:** more faces or higher speed in later rounds.
