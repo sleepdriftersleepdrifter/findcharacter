@@ -109,7 +109,7 @@ All entities are created in the same tick, before the first frame is drawn:
 - **Position:** uniform random within the playfield, fully on-screen:
   `x ∈ [0, W − S]`, `y ∈ [0, H − S]`.
 - **Velocity:** random direction `θ ∈ [0, 2π)`, random speed
-  `v ∈ [vMin, vMax]` (start with 60–180 px/s; tune by feel).
+  `v ∈ [vMin, vMax]` (currently 60–120 px/s; tune by feel).
   `vx = cos θ · v`, `vy = sin θ · v`.
   Reject near-axis-aligned directions (|vx| or |vy| < 15% of v) so nothing
   slides along an edge forever.
