@@ -253,9 +253,10 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
   whole overlay is the click target. The simulation runs hidden behind it. It exists mainly to satisfy browser
   autoplay rules, so the music can start without a toggle on screen.
 - **Art:** the special face is `assets/special.png` (256×256 RGBA, a cut-out
-  photo face). Regular A is `assets/regular-1.png` (256×256 RGBA, a narrow
-  face centred on the canvas so it isn't stretched). Regular B and C have no
-  art yet and keep their placeholders drawn in code (section 3). `ART_FILES` uses `null` for a slot
+  photo face). Regular A and B are `assets/regular-1.png` and
+  `assets/regular-2.png` (256×256 RGBA; each face is cropped and centred on
+  the canvas so it isn't stretched). Regular C has no art yet and keeps its
+  placeholder drawn in code (section 3). `ART_FILES` uses `null` for a slot
   without art.
 
 ## 14. Future: finding the special character
