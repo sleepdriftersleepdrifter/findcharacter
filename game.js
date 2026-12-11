@@ -28,7 +28,7 @@
     { fill: '#f7c948', mouth: 'smile' }, // regular A
     { fill: '#5aa9e6', mouth: 'flat' },  // regular B
     { fill: '#7bc96f', mouth: 'o' },     // regular C
-    { fill: '#f4a259', mouth: 'smile' }, // special
+    { fill: '#f4a259', mouth: 'x' },     // special
   ];
 
   // ---- State ---------------------------------------------------------------
@@ -90,6 +90,12 @@
     } else if (face.mouth === 'flat') {
       g.moveTo(r * 0.6, r * 1.4);
       g.lineTo(r * 1.4, r * 1.4);
+    } else if (face.mouth === 'x') {
+      const m = r * 0.18;
+      g.moveTo(r - m, r * 1.4 - m);
+      g.lineTo(r + m, r * 1.4 + m);
+      g.moveTo(r + m, r * 1.4 - m);
+      g.lineTo(r - m, r * 1.4 + m);
     } else {
       g.arc(r, r * 1.4, r * 0.18, 0, Math.PI * 2);
     }

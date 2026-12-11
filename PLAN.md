@@ -73,7 +73,7 @@ drawn once into an offscreen canvas at size `S × dpr`:
 | Regular A | yellow, smile |
 | Regular B | blue, flat mouth |
 | Regular C | green, open "o" mouth |
-| Special | similar palette to the regulars (for example orange with a smile), so it doesn't stand out too much |
+| Special | similar palette to the regulars (orange with an X for a mouth), so it doesn't stand out too much |
 
 The `assets/` folder above is where real art goes later. When it exists, list
 the four paths in `ART_FILES` at the top of `game.js` (it is `null` until then,
