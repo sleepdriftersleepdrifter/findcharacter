@@ -260,52 +260,31 @@
     }, 100);
   }
 
-  // ---- Music ---------------------------------------------------------------
+  // ---- Title screen and music ----------------------------------------------
 
   const music = document.getElementById('music');
-  const musicButton = document.getElementById('music-toggle');
-  let musicOn = readMusicPref();
-  let interacted = false;
+  const title = document.getElementById('title');
+  const startButton = document.getElementById('start');
+  let started = false;
 
-  function readMusicPref() {
-    try {
-      return localStorage.getItem('music') !== 'off';
-    } catch (e) {
-      return true;
-    }
-  }
-
-  function saveMusicPref() {
-    try {
-      localStorage.setItem('music', musicOn ? 'on' : 'off');
-    } catch (e) { /* storage unavailable: keep the choice for this visit */ }
-  }
-
+  // Browsers block sound until the user interacts with the page, so the music
+  // starts from the click, tap or key press that dismisses the title screen.
   function syncMusic() {
-    musicButton.textContent = musicOn ? 'Music: on' : 'Music: off';
-    musicButton.setAttribute('aria-pressed', String(musicOn));
-    if (musicOn && interacted && !document.hidden) {
+    if (started && !document.hidden) {
       music.play().catch(() => { /* blocked or unavailable: stay silent */ });
     } else {
       music.pause();
     }
   }
 
-  // Browsers block sound until the user interacts with the page.
-  function onFirstInteraction(e) {
-    if (e.target === musicButton) return; // the button handles itself
-    interacted = true;
-    window.removeEventListener('pointerdown', onFirstInteraction, true);
-    window.removeEventListener('keydown', onFirstInteraction, true);
+  function startGame() {
+    if (started) return;
+    started = true;
+    title.classList.add('hidden');
     syncMusic();
   }
 
-  musicButton.addEventListener('click', () => {
-    interacted = true;
-    musicOn = !musicOn;
-    saveMusicPref();
-    syncMusic();
-  });
+  title.addEventListener('click', startGame); // also fires for Enter/Space on the button
 
   // ---- Start ---------------------------------------------------------------
 
@@ -325,9 +304,7 @@
       }
       syncMusic();
     });
-    window.addEventListener('pointerdown', onFirstInteraction, true);
-    window.addEventListener('keydown', onFirstInteraction, true);
-    syncMusic();
+    startButton.focus();
   }
 
   loadArt().then((loaded) => {

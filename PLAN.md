@@ -210,9 +210,12 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
   70 MB). Use Web Audio only for a short (under 30 s) loop that has to be
   perfectly seamless. Lossy files often have a tiny gap at the loop point.
 - **Autoplay:** browsers block sound until the user interacts with the page.
-  Show a small mute/unmute button and start music on the first click or tap.
-  Remember the choice in `localStorage`.
-- Pause the music when the tab is hidden, together with the simulation.
+  A title screen ("Find the Character" and a "Click to start" button) covers
+  the canvas on load; the click, tap or Enter/Space that dismisses it starts the
+  music. There is no on-screen music toggle and no saved preference: the music
+  plays from the start click until the page is closed.
+- Pause the music when the tab is hidden, together with the simulation, and
+  resume it when the tab is shown again.
 - **For this track:** start with `<audio loop>`. If a gap is audible at the
   loop point, switch to Web Audio (`decodeAudioData` and an
   `AudioBufferSourceNode` with `loop = true`). Decoded, 35 s at 48 kHz stereo
@@ -239,13 +242,16 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
    drawn first.
 5. Resize and devicePixelRatio handling. Pause when the tab is hidden.
 6. Profile under CPU throttling and tune `S`, speed range and the render cap.
-7. Background music with a mute button (section 10).
+7. Title screen and background music (section 10).
 
 ## 13. Decisions
 
 - **Count:** 201 entities, 200 regular plus 1 special.
 - **Scope of version 1:** the bouncing simulation only. There is no clicking,
   timer or win state yet.
+- **Title screen:** a basic overlay with the game name and a start button.
+  The simulation runs dimmed behind it. It exists mainly to satisfy browser
+  autoplay rules, so the music can start without a toggle on screen.
 - **Art:** none yet. Placeholder faces are drawn in code (section 3).
 
 ## 14. Future: finding the special character
