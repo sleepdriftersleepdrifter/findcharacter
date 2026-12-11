@@ -61,14 +61,14 @@ function serve() {
     if (await page.locator('#music-toggle').count()) failures.push('music toggle should not exist');
     if (await page.evaluate(() => !document.getElementById('music').paused)) failures.push('music played before the start click');
 
+    await page.click('#title');
+    if (await page.locator('#title').isVisible()) failures.push('title screen still shown after the start click');
+    // The title screen covers the canvas, so check movement after it is gone.
     const before = await page.locator('#game').screenshot();
     await page.waitForTimeout(300);
     const after = await page.locator('#game').screenshot();
     if (before.equals(after)) failures.push('canvas did not change between frames: nothing is moving');
 
-    await page.click('#start');
-    if (await page.locator('#title').isVisible()) failures.push('title screen still shown after the start click');
-    await page.waitForTimeout(500);
     const music_ = await page.evaluate(() => {
       const a = document.getElementById('music');
       return { paused: a.paused, time: a.currentTime };

@@ -264,7 +264,6 @@
 
   const music = document.getElementById('music');
   const title = document.getElementById('title');
-  const startButton = document.getElementById('start');
   let started = false;
 
   // Browsers block sound until the user interacts with the page, so the music
@@ -284,7 +283,13 @@
     syncMusic();
   }
 
-  title.addEventListener('click', startGame); // also fires for Enter/Space on the button
+  title.addEventListener('click', startGame);
+  title.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      startGame();
+    }
+  });
 
   // ---- Start ---------------------------------------------------------------
 
@@ -304,7 +309,7 @@
       }
       syncMusic();
     });
-    startButton.focus();
+    title.focus();
   }
 
   loadArt().then((loaded) => {
