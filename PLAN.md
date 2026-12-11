@@ -263,7 +263,8 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
   mean and spread of lightness and colour (opaque pixels only) are moved 80%
   of the way to the average of the four, then colour saturation is cut to 80%.
   Every face is also cropped to its outline and fitted to 256 px, so all are
-  the same height. New art should get the same treatment. The game itself does
+  the same height. The special face is then narrowed from 234 to 205 px wide
+  (height unchanged) so its outline is closer to the regulars (177-194 px). New art should get the same treatment. The game itself does
   no colour processing at runtime.
 
 ## 14. Future: finding the special character
