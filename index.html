@@ -17,28 +17,53 @@
       user-select: none;
       -webkit-user-select: none;
     }
-    #music-toggle {
+    #title {
       position: fixed;
-      top: 10px;
-      right: 10px;
+      inset: 0;
       z-index: 1;
-      padding: 6px 12px;
-      font: 600 14px/1.2 system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 16px;
+      box-sizing: border-box;
+      text-align: center;
       color: #fff;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
+      font-family: system-ui, sans-serif;
+      background: rgba(20, 22, 28, 0.72);
       cursor: pointer;
     }
-    #music-toggle:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
+    #title.hidden {
+      display: none;
+    }
+    #title h1 {
+      margin: 0;
+      font-size: clamp(32px, 8vw, 72px);
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+    #start {
+      padding: 14px 36px;
+      font: 700 clamp(18px, 3vw, 24px)/1.2 system-ui, sans-serif;
+      color: #20232a;
+      background: #fff;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    #start:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
     }
   </style>
 </head>
 <body>
   <canvas id="game"></canvas>
-  <button id="music-toggle" type="button" aria-pressed="true">Music: on</button>
+  <div id="title">
+    <h1>Find the Character</h1>
+    <button id="start" type="button">Click to start</button>
+  </div>
   <audio id="music" loop preload="none">
     <source src="assets/music.m4a" type="audio/mp4">
   </audio>

@@ -57,10 +57,23 @@ function serve() {
     });
     if (size.w === 0 || size.h === 0) failures.push(`canvas has no size: ${size.w}x${size.h}`);
 
+    if (!(await page.locator('#title').isVisible())) failures.push('title screen is not shown on load');
+    if (await page.locator('#music-toggle').count()) failures.push('music toggle should not exist');
+    if (await page.evaluate(() => !document.getElementById('music').paused)) failures.push('music played before the start click');
+
     const before = await page.locator('#game').screenshot();
     await page.waitForTimeout(300);
     const after = await page.locator('#game').screenshot();
     if (before.equals(after)) failures.push('canvas did not change between frames: nothing is moving');
+
+    await page.click('#start');
+    if (await page.locator('#title').isVisible()) failures.push('title screen still shown after the start click');
+    await page.waitForTimeout(500);
+    const music_ = await page.evaluate(() => {
+      const a = document.getElementById('music');
+      return { paused: a.paused, time: a.currentTime };
+    });
+    if (music_.paused) console.warn('note: music not playing after start (headless audio may be unavailable)');
 
     const musicSrc = await page.evaluate(() => document.querySelector('#music source').src);
     const music = await page.request.get(musicSrc);
