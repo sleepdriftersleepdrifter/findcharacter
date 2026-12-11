@@ -17,7 +17,11 @@ pull request. For any change, code or docs:
 3. Open a pull request against `main`.
 4. Enable auto-merge on it, squash method:
    `gh api -X PUT repos/sleepdriftersleepdrifter/findcharacter/pulls/<n>/ccr/auto_merge -f merge_method=squash`
-5. If auto-merge can't be enabled, or the PR doesn't merge, tell the user why
+   Enable it right after opening the PR, while the `smoke` CI check is still
+   running. The branch rules require that check, so auto-merge waits for it
+   and merges once it passes.
+5. If the check fails, fix it on the same branch and push again. If
+   auto-merge can't be enabled, or the PR doesn't merge, tell the user why
    instead of merging it another way.
 6. After it merges, start the next piece of work from the new `main`.
 
@@ -36,14 +40,24 @@ Never push to `main`, force-push to it, or bypass the branch rules.
 
 ## Files
 
-- `index.html`, `game.js`: the game (not written yet).
+- `index.html`, `game.js`: the game (version 1: bouncing simulation).
 - `assets/`: art and audio. `assets/music.m4a` is the background loop. There
   is no face art yet; faces are drawn in code as placeholders.
 - `PLAN.md`: design and build steps.
+- `README.md`: link to the live site.
+- `tests/smoke.js`, `.github/workflows/test.yml`: the `smoke` CI check.
+
+## Hosting
+
+GitHub Pages serves `main` at
+https://sleepdriftersleepdrifter.github.io/findcharacter/. Every merge to
+`main` goes live, so keep `main` playable. Use paths relative to
+`index.html` (the site lives under `/findcharacter/`).
 
 ## Checking changes
 
-Load the page in headless Chromium with Playwright (pre-installed; don't run
+Run `node tests/smoke.js` before pushing; CI runs the same test. For visual
+changes, also load the page in headless Chromium with Playwright (pre-installed; don't run
 `playwright install`). Check there are no console errors and take a
 screenshot. For performance work, profile with CPU throttling as described in
 `PLAN.md` section 11.
