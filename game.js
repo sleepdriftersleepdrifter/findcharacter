@@ -277,9 +277,22 @@
     }
   }
 
+  // Must run inside the click or key handler: browsers only allow fullscreen
+  // from a user gesture. Unsupported (e.g. iPhone Safari) or refused: ignore.
+  function goFullscreen() {
+    const el = document.documentElement;
+    const request = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!request || document.fullscreenElement || document.webkitFullscreenElement) return;
+    try {
+      const result = request.call(el);
+      if (result && result.catch) result.catch(() => { /* stay windowed */ });
+    } catch (err) { /* stay windowed */ }
+  }
+
   function startGame() {
     if (started) return;
     started = true;
+    goFullscreen();
     title.classList.add('hidden');
     syncMusic();
   }
