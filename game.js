@@ -1,57 +1,44 @@
-// Find the Character: bouncing simulation (version 1).
-// See PLAN.md for the design. Classic script, so the page also works from file://.
 (() => {
   'use strict';
 
-  // ---- Configuration -------------------------------------------------------
-
   const REGULAR_COUNT = 200;
-  const N = REGULAR_COUNT + 1;      // index 0 is the special entity
+  const N = REGULAR_COUNT + 1;
   const SPECIAL = 0;
-  const SPECIAL_SPRITE = 3;         // sprites 0..2 are the regular faces
+  const SPECIAL_SPRITE = 3;
 
-  const STEP = 1 / 60;              // simulation tick, seconds
-  const MAX_FRAME = 0.25;           // clamp long gaps (tab switch, stalls)
-  const SPEED_MIN = 60;             // px/s
-  const SPEED_MAX = 120;            // px/s
-  const MIN_AXIS = 0.15;            // reject near-axis-aligned directions
+  const STEP = 1 / 60;
+  const MAX_FRAME = 0.25;
+  const SPEED_MIN = 60;
+  const SPEED_MAX = 120;
+  const MIN_AXIS = 0.15;
   const MAX_DPR = 2;
   const BG = '#000';
 
-  // Real art: four image paths (regular A, B, C, special). Use null for a slot
-  // with no art yet; it keeps its placeholder face drawn in code. Any file that
-  // fails to load also falls back to its placeholder.
   const ART_FILES = ['assets/regular-1.png', 'assets/regular-2.png', 'assets/regular-3.png', 'assets/special.png'];
 
-  // Placeholder faces, same order as the sprite indices.
   const FACES = [
-    { fill: '#f7c948', mouth: 'smile' }, // regular A
-    { fill: '#5aa9e6', mouth: 'flat' },  // regular B
-    { fill: '#7bc96f', mouth: 'o' },     // regular C
-    { fill: '#f4a259', mouth: 'x' },     // special
+    { fill: '#f7c948', mouth: 'smile' },
+    { fill: '#5aa9e6', mouth: 'flat' },
+    { fill: '#7bc96f', mouth: 'o' },
+    { fill: '#f4a259', mouth: 'x' },
   ];
-
-  // ---- State ---------------------------------------------------------------
 
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d', { alpha: false });
 
-  // Structure-of-arrays, allocated once.
   const x = new Float32Array(N);
   const y = new Float32Array(N);
   const vx = new Float32Array(N);
   const vy = new Float32Array(N);
   const sprite = new Uint8Array(N);
 
-  let W = 0, H = 0;     // playfield, CSS px
+  let W = 0, H = 0;
   let dpr = 1;
-  let S = 0;            // entity size, CSS px
-  let Sd = 0;           // entity size, device px (sprite bitmap size)
+  let S = 0;
+  let Sd = 0;
   let maxX = 0, maxY = 0;
   let sprites = [];
-  let images = null;    // loaded art, or null
-
-  // ---- Sprites -------------------------------------------------------------
+  let images = null;
 
   function makeCanvas(size) {
     const c = document.createElement('canvas');
@@ -131,8 +118,6 @@
     return Promise.all(ART_FILES.map(loadImage));
   }
 
-  // ---- Layout --------------------------------------------------------------
-
   function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
   }
@@ -151,11 +136,9 @@
     canvas.style.height = H + 'px';
   }
 
-  // ---- Entities ------------------------------------------------------------
-
   function spawn() {
     for (let i = 0; i < N; i++) {
-      sprite[i] = i === SPECIAL ? SPECIAL_SPRITE : (i - 1) % 3; // 67 / 67 / 66
+      sprite[i] = i === SPECIAL ? SPECIAL_SPRITE : (i - 1) % 3;
       x[i] = Math.random() * maxX;
       y[i] = Math.random() * maxY;
 
@@ -176,8 +159,6 @@
       let px = x[i] + vx[i] * dt;
       let py = y[i] + vy[i] * dt;
 
-      // Reflect the overshoot so speed is kept exactly; set the sign
-      // explicitly so nothing gets stuck in a wall.
       if (px < 0) {
         px = -px;
         vx[i] = Math.abs(vx[i]);
@@ -199,19 +180,15 @@
   }
 
   function render() {
-    // Draw in device pixels with unscaled sprites: plain copies, no resampling.
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Special first, so every regular face is drawn over it.
     ctx.drawImage(sprites[SPECIAL_SPRITE], (x[SPECIAL] * dpr) | 0, (y[SPECIAL] * dpr) | 0);
     for (let i = 1; i < N; i++) {
       ctx.drawImage(sprites[sprite[i]], (x[i] * dpr) | 0, (y[i] * dpr) | 0);
     }
   }
-
-  // ---- Loop ----------------------------------------------------------------
 
   let acc = 0;
   let last = 0;
@@ -231,8 +208,6 @@
       acc -= STEP;
       ticked = true;
     }
-    // Only redraw when the simulation moved: caps drawing at 60 fps on
-    // 120/144 Hz screens.
     if (ticked) render();
     requestAnimationFrame(frame);
   }
@@ -243,8 +218,6 @@
     last = performance.now();
     requestAnimationFrame(frame);
   }
-
-  // ---- Resize and visibility -----------------------------------------------
 
   let resizeTimer = 0;
   function onResize() {
@@ -261,32 +234,26 @@
     }, 100);
   }
 
-  // ---- Title screen and music ----------------------------------------------
-
   const music = document.getElementById('music');
   const title = document.getElementById('title');
   let started = false;
 
-  // Browsers block sound until the user interacts with the page, so the music
-  // starts from the click, tap or key press that dismisses the title screen.
   function syncMusic() {
     if (started && !document.hidden) {
-      music.play().catch(() => { /* blocked or unavailable: stay silent */ });
+      music.play().catch(() => {});
     } else {
       music.pause();
     }
   }
 
-  // Must run inside the click or key handler: browsers only allow fullscreen
-  // from a user gesture. Unsupported (e.g. iPhone Safari) or refused: ignore.
   function goFullscreen() {
     const el = document.documentElement;
     const request = el.requestFullscreen || el.webkitRequestFullscreen;
     if (!request || document.fullscreenElement || document.webkitFullscreenElement) return;
     try {
       const result = request.call(el);
-      if (result && result.catch) result.catch(() => { /* stay windowed */ });
-    } catch (err) { /* stay windowed */ }
+      if (result && result.catch) result.catch(() => {});
+    } catch (err) {}
   }
 
   function startGame() {
@@ -304,8 +271,6 @@
       startGame();
     }
   });
-
-  // ---- Start ---------------------------------------------------------------
 
   function init() {
     measure();

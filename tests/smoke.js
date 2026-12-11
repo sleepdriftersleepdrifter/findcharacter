@@ -1,6 +1,3 @@
-// Smoke test: serve the folder, load the game in headless Chromium, and check
-// that it starts without errors and that the faces move.
-// Run from the repository root: node tests/smoke.js
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -63,7 +60,6 @@ function serve() {
 
     await page.click('#title');
     if (await page.locator('#title').isVisible()) failures.push('title screen still shown after the start click');
-    // The title screen covers the canvas, so check movement after it is gone.
     const before = await page.locator('#game').screenshot();
     await page.waitForTimeout(300);
     const after = await page.locator('#game').screenshot();
