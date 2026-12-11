@@ -210,9 +210,9 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
   70 MB). Use Web Audio only for a short (under 30 s) loop that has to be
   perfectly seamless. Lossy files often have a tiny gap at the loop point.
 - **Autoplay:** browsers block sound until the user interacts with the page.
-  A title screen ("Find the Character" and a "Click to start" button) covers
-  the canvas on load; the click, tap or Enter/Space that dismisses it starts the
-  music. There is no on-screen music toggle and no saved preference: the music
+  An opaque title screen showing only the game name covers the
+  canvas on load (no faces visible, no button); a click or tap anywhere on it,
+  or Enter/Space, dismisses it and starts the music. There is no on-screen music toggle and no saved preference: the music
   plays from the start click until the page is closed.
 - Pause the music when the tab is hidden, together with the simulation, and
   resume it when the tab is shown again.
@@ -249,8 +249,8 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
 - **Count:** 201 entities, 200 regular plus 1 special.
 - **Scope of version 1:** the bouncing simulation only. There is no clicking,
   timer or win state yet.
-- **Title screen:** a basic overlay with the game name and a start button.
-  The simulation runs dimmed behind it. It exists mainly to satisfy browser
+- **Title screen:** a basic opaque overlay with only the game name. The
+  whole overlay is the click target. The simulation runs hidden behind it. It exists mainly to satisfy browser
   autoplay rules, so the music can start without a toggle on screen.
 - **Art:** none yet. Placeholder faces are drawn in code (section 3).
 
