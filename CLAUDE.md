@@ -42,9 +42,9 @@ Never push to `main`, force-push to it, or bypass the branch rules.
 
 - `index.html`, `game.js`: the game (version 1: bouncing simulation).
 - `assets/`: art and audio. `assets/music.m4a` is the background loop. `assets/special.png`
-  is the special face, `assets/regular-1.png` and `assets/regular-2.png` are
-  regular faces A and B; regular C has no art yet and is drawn in code as a
-  placeholder.
+  is the special face; `assets/regular-1.png`, `regular-2.png` and
+  `regular-3.png` are the three regular faces. Code-drawn placeholder faces
+  are only a fallback if an image fails to load.
 - `PLAN.md`: design and build steps.
 - `README.md`: link to the live site.
 - `tests/smoke.js`, `.github/workflows/test.yml`: the `smoke` CI check.

@@ -21,7 +21,7 @@
   // Real art: four image paths (regular A, B, C, special). Use null for a slot
   // with no art yet; it keeps its placeholder face drawn in code. Any file that
   // fails to load also falls back to its placeholder.
-  const ART_FILES = ['assets/regular-1.png', 'assets/regular-2.png', null, 'assets/special.png'];
+  const ART_FILES = ['assets/regular-1.png', 'assets/regular-2.png', 'assets/regular-3.png', 'assets/special.png'];
 
   // Placeholder faces, same order as the sprite indices.
   const FACES = [
