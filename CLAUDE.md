@@ -41,8 +41,9 @@ Never push to `main`, force-push to it, or bypass the branch rules.
 ## Files
 
 - `index.html`, `game.js`: the game (version 1: bouncing simulation).
-- `assets/`: art and audio. `assets/music.m4a` is the background loop. There
-  is no face art yet; faces are drawn in code as placeholders.
+- `assets/`: art and audio. `assets/music.m4a` is the background loop. `assets/special.png`
+  is the special face; the regular faces have no art yet and are drawn in code
+  as placeholders.
 - `PLAN.md`: design and build steps.
 - `README.md`: link to the live site.
 - `tests/smoke.js`, `.github/workflows/test.yml`: the `smoke` CI check.
