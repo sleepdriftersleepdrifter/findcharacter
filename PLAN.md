@@ -75,8 +75,9 @@ drawn once into an offscreen canvas at size `S × dpr`:
 | Regular C | green, open "o" mouth |
 | Special | similar palette to the regulars (for example orange with a smile), so it doesn't stand out too much |
 
-The `assets/` folder above is where real art goes later. When it exists, the
-loader tries those files first and falls back to the placeholders for any
+The `assets/` folder above is where real art goes later. When it exists, list
+the four paths in `ART_FILES` at the top of `game.js` (it is `null` until then,
+so the page requests no missing files). The loader tries those files first and falls back to the placeholders for any
 that fail to load. Real icons should be square PNG/WebP with transparency,
 about 128×128 source size. Swapping art in then needs no other code
 changes.
@@ -138,6 +139,8 @@ function frame(now) {
 
 - On 120/144 Hz screens the simulation still runs at 60 ticks/s, so speed is
   the same everywhere.
+- **Implemented:** the page redraws only on frames where at least one tick
+  ran, which caps drawing at 60 fps on fast screens.
 - **Optional render cap:** to save battery and heat on weak devices, skip
   `render()` when less than about 16 ms has passed since the last render. Also
   consider a 30 fps "low-power" mode (`STEP = 1/30`) if profiling shows weak
