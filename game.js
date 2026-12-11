@@ -18,10 +18,10 @@
   const MAX_DPR = 2;
   const BG = '#20232a';
 
-  // Real art: set to four image paths (regular A, B, C, special) once they
-  // exist in assets/. While null, placeholder faces are drawn in code.
-  // Any file that fails to load falls back to its placeholder.
-  const ART_FILES = null;
+  // Real art: four image paths (regular A, B, C, special). Use null for a slot
+  // with no art yet; it keeps its placeholder face drawn in code. Any file that
+  // fails to load also falls back to its placeholder.
+  const ART_FILES = [null, null, null, 'assets/special.png'];
 
   // Placeholder faces, same order as the sprite indices.
   const FACES = [
@@ -118,6 +118,7 @@
 
   function loadImage(src) {
     return new Promise((resolve) => {
+      if (!src) { resolve(null); return; }
       const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);

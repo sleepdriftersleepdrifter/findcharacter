@@ -76,8 +76,8 @@ drawn once into an offscreen canvas at size `S × dpr`:
 | Special | similar palette to the regulars (orange with an X for a mouth), so it doesn't stand out too much |
 
 The `assets/` folder above is where real art goes later. When it exists, list
-the four paths in `ART_FILES` at the top of `game.js` (it is `null` until then,
-so the page requests no missing files). The loader tries those files first and falls back to the placeholders for any
+the four paths in `ART_FILES` at the top of `game.js` (use `null` for a slot
+without art, so the page requests no missing files). The loader tries those files first and falls back to the placeholders for any
 that fail to load. Real icons should be square PNG/WebP with transparency,
 about 128×128 source size. Swapping art in then needs no other code
 changes.
@@ -252,7 +252,10 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
 - **Title screen:** a basic opaque overlay with only the game name. The
   whole overlay is the click target. The simulation runs hidden behind it. It exists mainly to satisfy browser
   autoplay rules, so the music can start without a toggle on screen.
-- **Art:** none yet. Placeholder faces are drawn in code (section 3).
+- **Art:** the special face is `assets/special.png` (256×256 RGBA, a cut-out
+  photo face). The three regular faces have no art yet and keep their
+  placeholders drawn in code (section 3). `ART_FILES` uses `null` for a slot
+  without art.
 
 ## 14. Future: finding the special character
 
