@@ -60,6 +60,7 @@ assets/
   regular-2.png   regular face B
   regular-3.png   regular face C
   special.png     the face to find
+  music.m4a       background music loop (present)
 PLAN.md
 ```
 
@@ -191,7 +192,10 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
 - Use `100dvh` / `innerHeight` so mobile browser chrome doesn't hide the
   bottom edge.
 
-## 10. Background music (optional, later)
+## 10. Background music
+
+**Track:** `assets/music.m4a`, AAC-LC, 48 kHz stereo, about 134 kbps,
+35 s long, 574 KB. It loops for as long as the page is open.
 
 - **Format:** AAC in an `.m4a` file at about 128 kbps stereo. It plays in every
   current browser, including iOS Safari, and is smaller than an MP3 of the same
@@ -206,6 +210,10 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
   Show a small mute/unmute button and start music on the first click or tap.
   Remember the choice in `localStorage`.
 - Pause the music when the tab is hidden, together with the simulation.
+- **For this track:** start with `<audio loop>`. If a gap is audible at the
+  loop point, switch to Web Audio (`decodeAudioData` and an
+  `AudioBufferSourceNode` with `loop = true`). Decoded, 35 s at 48 kHz stereo
+  is about 13 MB, which is acceptable even on cheap devices.
 
 ## 11. Performance budget and verification
 
@@ -228,7 +236,7 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
    drawn first.
 5. Resize and devicePixelRatio handling. Pause when the tab is hidden.
 6. Profile under CPU throttling and tune `S`, speed range and the render cap.
-7. Later: background music (section 10).
+7. Background music with a mute button (section 10).
 
 ## 13. Decisions
 
