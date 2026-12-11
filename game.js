@@ -13,7 +13,7 @@
   const STEP = 1 / 60;              // simulation tick, seconds
   const MAX_FRAME = 0.25;           // clamp long gaps (tab switch, stalls)
   const SPEED_MIN = 60;             // px/s
-  const SPEED_MAX = 180;            // px/s
+  const SPEED_MAX = 120;            // px/s
   const MIN_AXIS = 0.15;            // reject near-axis-aligned directions
   const MAX_DPR = 2;
   const BG = '#20232a';
