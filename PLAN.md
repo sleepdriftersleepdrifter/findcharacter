@@ -258,6 +258,13 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
   is cropped and centred on the canvas so it isn't stretched). The code-drawn
   placeholders (section 3) remain as the fallback if an image fails to load,
   and `ART_FILES` accepts `null` for a slot without art.
+- **Colour normalization:** the four photos are colour-matched offline, before
+  they are committed, so no face stands out by tint. In CIELAB, each face's
+  mean and spread of lightness and colour (opaque pixels only) are moved 80%
+  of the way to the average of the four, then colour saturation is cut to 80%.
+  Every face is also cropped to its outline and fitted to 256 px, so all are
+  the same height. New art should get the same treatment. The game itself does
+  no colour processing at runtime.
 
 ## 14. Future: finding the special character
 
