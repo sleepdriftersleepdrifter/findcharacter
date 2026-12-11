@@ -212,7 +212,7 @@ The ordering among the regular faces doesn't matter. The only rule is that the s
 - **Autoplay:** browsers block sound until the user interacts with the page.
   An opaque title screen showing only the game name covers the
   canvas on load (no faces visible, no button); a click or tap anywhere on it,
-  or Enter/Space, dismisses it and starts the music. There is no on-screen music toggle and no saved preference: the music
+  or Enter/Space, dismisses it, starts the music and puts the page into fullscreen (where the browser supports it; the canvas follows the resize). There is no on-screen music toggle and no saved preference: the music
   plays from the start click until the page is closed.
 - Pause the music when the tab is hidden, together with the simulation, and
   resume it when the tab is shown again.
